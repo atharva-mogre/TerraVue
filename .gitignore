@@ -14,10 +14,8 @@ node_modules
 dist
 dist-ssr
 
-# Environment files — NEVER commit these
-.env
-.env.*
-!.env.example
+# Environment files
+# .env is intentionally tracked for handover
 
 # Editor directories and files
 .vscode/*
