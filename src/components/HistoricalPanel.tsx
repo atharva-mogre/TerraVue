@@ -261,7 +261,12 @@ export const HistoricalPanel: React.FC<HistoricalPanelProps> = ({
             </div>
             <div className="text-[10px] text-[#3D5A60] mt-0.5 tracking-wider font-mono font-semibold flex items-center gap-2">
               {locationName ? (
-                <span className="bg-[#B8752E] text-[#3D2610] px-1.5 py-0.2 rounded font-bold shadow-sm">{locationName.toUpperCase()}</span>
+                <span
+                  className="px-1.5 py-0.5 rounded font-bold shadow-sm text-[10px] font-mono"
+                  style={{ background: '#FEF3DC', color: '#7A4A10', border: '1px solid #F0A93B' }}
+                >
+                  {locationName.toUpperCase()}
+                </span>
               ) : (
                 <span className="font-bold text-[#031519]">Custom Region</span>
               )}
