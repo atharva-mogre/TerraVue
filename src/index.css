@@ -1,24 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  --bg-darker: #050B14;
-  --bg-dark: #07111F;
-  --panel-bg: rgba(11, 22, 36, 0.88);
-  --panel-solid: #0B1624;
-  --panel-border: rgba(148, 163, 184, 0.15);
-  --panel-border-glow: rgba(56, 189, 248, 0.3);
+  /* Cyan Light Theme Tokens (p3.md) */
+  --bg-canvas: #F2F8F8;
+  --bg-surface: #FFFFFF;
+  --border-hairline: #D2E4E6;
+  --text-primary: #10262B;
+  --text-muted: #5C7C82;
+  --accent-cyan: #0B7285;
+  --highlight-bronze: #B8752E;
+  --highlight-bronze-text: #3D2610;
+  --positive: #2F8F5B;
+  --negative: #C4453B;
 
-  --accent-blue: #38BDF8;
-  --accent-green: #22C55E;
-  --accent-warning: #F59E0B;
-  --accent-critical: #EF4444;
+  /* Typography Families */
+  --font-display: 'Space Grotesk', -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --font-sans: var(--font-body);
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  /* Legacy fallback aliases */
+  --bg-darker: #F2F8F8;
+  --bg-dark: #FFFFFF;
+  --panel-bg: rgba(255, 255, 255, 0.96);
+  --panel-solid: #FFFFFF;
+  --panel-border: #D2E4E6;
+}
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+/* Ultra Visible Liquid Glass System */
+.liquid-glass, .glass-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(20px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(200%) !important;
+  border: 1.5px solid rgba(11, 114, 133, 0.3) !important;
+  box-shadow: 0 10px 36px 0 rgba(0, 0, 0, 0.25), inset 0 1px 2px 0 rgba(255, 255, 255, 1) !important;
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(16px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(200%) !important;
+  border: 1.5px solid #0B7285 !important;
+  color: #031519 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1) !important;
+}
+
+.glass-chip {
+  background: #FFFFFF !important;
+  color: #031519 !important;
+  border: 1.5px solid #0B7285 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.15s ease-in-out !important;
+}
+
+.glass-chip:hover {
+  background: #0B7285 !important;
+  color: #FFFFFF !important;
+  border-color: #0B7285 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(11, 114, 133, 0.4) !important;
+}
+
+.glass-chip-active {
+  background: #B8752E !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #B8752E !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(184, 117, 46, 0.4) !important;
 }
 
 * {
@@ -27,17 +78,36 @@
   padding: 0;
 }
 
+button, input, select, textarea {
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  border-style: none;
+}
+
 html, body, #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: var(--bg-darker);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Radar pass sweep tick for slider handle signature moment */
+@keyframes radarSweep {
+  0% { transform: translateY(-100%); opacity: 1; }
+  60% { transform: translateY(100%); opacity: 1; }
+  100% { transform: translateY(0%); opacity: 0.7; }
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
 
 /* Cesium full-screen canvas container */
 #cesiumContainer {

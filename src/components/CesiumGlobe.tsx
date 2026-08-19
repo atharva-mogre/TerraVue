@@ -281,6 +281,15 @@ export const CesiumGlobe: React.FC<CesiumGlobeProps> = ({
 
     if (!selectedLocation) return;
 
+    // Guard: Demo Mode injects a minimal {name, lat, lon} object without flight params
+    if (
+      typeof selectedLocation.altitude !== 'number' ||
+      typeof selectedLocation.heading !== 'number' ||
+      typeof selectedLocation.pitch !== 'number'
+    ) {
+      return; // Camera fly-to already handled by handleDemoMode in App.tsx
+    }
+
     viewer.camera.flyTo({
       destination: Cesium.Cartesian3.fromDegrees(
         selectedLocation.lon,
@@ -340,6 +349,7 @@ export const CesiumGlobe: React.FC<CesiumGlobeProps> = ({
     if (!regionData) return;
 
     const { west, south, east, north } = regionData.bbox;
+    const hasLocationLabel = Boolean(selectedLocation);
 
     regionEntityRef.current = viewer.entities.add({
       id: 'selected-region-overlay',
@@ -359,22 +369,26 @@ export const CesiumGlobe: React.FC<CesiumGlobeProps> = ({
         outlineWidth: 2,
         disableDepthTestDistance: Number.POSITIVE_INFINITY,
       },
-      label: {
-        text: `TARGET REGION LOCKED\n${regionData.areaKm2.toFixed(1)} km² | ${regionData.widthKm.toFixed(1)}km × ${regionData.heightKm.toFixed(1)}km`,
-        font: 'bold 11px JetBrains Mono, monospace',
-        style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-        fillColor: Cesium.Color.fromCssColorString('#F8FAFC'),
-        outlineColor: Cesium.Color.fromCssColorString('#050B14'),
-        outlineWidth: 3,
-        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-        pixelOffset: new Cesium.Cartesian2(0, -12),
-        disableDepthTestDistance: Number.POSITIVE_INFINITY,
-        backgroundColor: Cesium.Color.fromCssColorString('rgba(11, 22, 36, 0.95)'),
-        showBackground: true,
-        backgroundPadding: new Cesium.Cartesian2(8, 4),
-      },
+      ...(hasLocationLabel
+        ? {}
+        : {
+            label: {
+              text: `TARGET REGION LOCKED\n${regionData.areaKm2.toFixed(1)} km² | ${regionData.widthKm.toFixed(1)}km × ${regionData.heightKm.toFixed(1)}km`,
+              font: 'bold 11px JetBrains Mono, monospace',
+              style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+              fillColor: Cesium.Color.fromCssColorString('#F8FAFC'),
+              outlineColor: Cesium.Color.fromCssColorString('#050B14'),
+              outlineWidth: 3,
+              verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+              pixelOffset: new Cesium.Cartesian2(0, -12),
+              disableDepthTestDistance: Number.POSITIVE_INFINITY,
+              backgroundColor: Cesium.Color.fromCssColorString('rgba(11, 22, 36, 0.95)'),
+              showBackground: true,
+              backgroundPadding: new Cesium.Cartesian2(8, 4),
+            },
+          }),
     });
-  }, [regionData]);
+  }, [regionData, selectedLocation]);
 
   // Handle Interactive Region Selection Mode
   useEffect(() => {
@@ -454,6 +468,9 @@ export const CesiumGlobe: React.FC<CesiumGlobeProps> = ({
         if (endCarto) {
           currentCartographicRef.current = endCarto;
         }
+
+        const startCarto = startCartographicRef.current;
+        const endCartoFinal = endCarto || currentCartographicRef.current || startCarto;
 
         const west = Math.min(
           Cesium.Math.toDegrees(startCarto.longitude),
@@ -538,5 +555,15 @@ export const CesiumGlobe: React.FC<CesiumGlobeProps> = ({
     }
   }, [isSelectingRegion]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return <div id="cesiumContainer" ref={containerRef} />;
+  // Wrap Cesium container in a stable outer div so React's reconciler
+  // never tries to removeChild a node that Cesium itself has moved internally.
+  return (
+    <div className="absolute inset-0 w-full h-full">
+      <div
+        id="cesiumContainer"
+        ref={containerRef}
+        className="absolute inset-0 w-full h-full"
+      />
+    </div>
+  );
 };

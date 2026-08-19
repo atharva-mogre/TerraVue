@@ -1,4 +1,4 @@
-# GeoAI — Interaction, Scroll & Motion Refinement
+# TerraVue — Interaction, Scroll & Motion Refinement
 
 ## 0. CRITICAL INSTRUCTION
 
@@ -50,7 +50,7 @@ The current prototype already has:
 * Global View control
 * Select Region control
 * Map Layers control
-* Existing GeoAI content and structure
+* Existing TerraVue content and structure
 
 These are the baseline.
 
@@ -150,7 +150,7 @@ When the website first opens, the user should immediately understand the product
 
 The website name:
 
-# GEOAI
+# TERRAVUE
 
 must appear **above the Earth** in a refined, highly aesthetic way.
 
@@ -161,7 +161,7 @@ It should feel like a product identity.
 Suggested hierarchy:
 
 ```text
-GEOAI
+TERRAVUE
 
 GEOSPATIAL INTELLIGENCE
 
@@ -198,7 +198,7 @@ Desired experience:
 The user sees:
 
 ```text
-                 GEOAI
+                 TERRAVUE
           GEOSPATIAL INTELLIGENCE
      Turning Earth observation into
        actionable intelligence.
@@ -214,13 +214,13 @@ The Earth is below the title.
 
 ## As the user scrolls downward
 
-The GEOAI hero should smoothly transition away / reduce in prominence.
+The TERRAVUE hero should smoothly transition away / reduce in prominence.
 
 Do NOT abruptly disappear.
 
 Use a controlled sequence such as:
 
-1. GEOAI title subtly reduces in scale.
+1. TERRAVUE title subtly reduces in scale.
 2. Supporting subtitle fades slightly.
 3. Hero spacing compresses.
 4. Earth section moves into focus.
@@ -618,7 +618,7 @@ Improve:
 * letter spacing
 * readability
 
-The GEOAI title should feel premium.
+The TERRAVUE title should feel premium.
 
 Body text should remain comfortable to read.
 
@@ -686,7 +686,7 @@ The main purpose is the SIH presentation.
 
 Ensure:
 
-* GEOAI hero remains readable
+* TERRAVUE hero remains readable
 * Earth remains large
 * search bar does not overflow
 * top controls remain aligned

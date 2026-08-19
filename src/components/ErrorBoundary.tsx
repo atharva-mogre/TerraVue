@@ -21,7 +21,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    console.error('[GeoAI] Component error caught by boundary:', error, errorInfo);
+    console.error('[TerraVue] Component error caught by boundary:', error, errorInfo);
   }
 
   handleReset = () => {
@@ -63,7 +63,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               SYSTEM EXCEPTION CAUGHT
             </h2>
             <p style={{ fontSize: '11px', color: '#94A3B8', marginBottom: '1rem', lineHeight: '1.6' }}>
-              {this.state.error?.message || 'An unexpected rendering error occurred in the GeoAI engine.'}
+              {this.state.error?.message || 'An unexpected rendering error occurred in the TerraVue engine.'}
             </p>
             <button
               onClick={this.handleReset}

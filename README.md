@@ -1,4 +1,4 @@
-# 🌍 GeoAI — Geospatial Intelligence Platform
+# 🌍 TerraVue — Geospatial Intelligence Platform
 
 > Turning Earth observation into actionable intelligence.
 
@@ -12,7 +12,7 @@ A modern, interactive geospatial intelligence platform built with **React**, **T
 - 🔍 **Location Search** — Search and fly to any location worldwide with preset landmarks
 - 📌 **Location Markers** — Visual markers with camera fly-to animation
 - 🗺️ **Region Selection** — Click and drag to select and analyze any geographic region
-- 📊 **GeoAI Analysis Pipeline** — Conceptual AI-powered geospatial analysis modal
+- 📊 **TerraVue Analysis Pipeline** — Conceptual AI-powered geospatial analysis modal
 - 🗻 **Layer Controls** — Toggle terrain and atmospheric lighting
 - 🎯 **Earth Exploration Mode** — Click-to-activate immersive globe interaction
 - ⌨️ **Keyboard Shortcuts** — `R` to reset view, `Esc` to exit modes
@@ -45,7 +45,7 @@ A modern, interactive geospatial intelligence platform built with **React**, **T
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd GeoAI
+cd TerraVue
 
 # Install dependencies
 npm install
@@ -89,14 +89,14 @@ npm run preview
 ## 📁 Project Structure
 
 ```
-GeoAI/
+TerraVue/
 ├── src/
 │   ├── components/          # UI Components
 │   │   ├── CesiumGlobe.tsx  # Main 3D globe component
 │   │   ├── Header.tsx       # Top navigation controls
 │   │   ├── SearchBar.tsx    # Location search with suggestions
 │   │   ├── RegionPanel.tsx  # Region info drawer
-│   │   ├── AnalysisPanel.tsx# GeoAI analysis modal
+│   │   ├── AnalysisPanel.tsx# TerraVue analysis modal
 │   │   └── LayerControl.tsx # Map layer toggles
 │   ├── data/
 │   │   └── demoLocations.ts # Preset location data
